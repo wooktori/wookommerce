@@ -1,12 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
 import "./global.css";
-import app from "./firebase.ts";
+import { RouterProvider } from "react-router";
+import { router } from "./router.tsx";
 
-console.log(app);
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </StrictMode>
 );
