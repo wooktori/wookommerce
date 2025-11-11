@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { signOut } from "firebase/auth";
 import { auth } from "@/firebase";
 import useAuth from "@/utils/useAuth";
+import { Button } from "./ui/button";
 
 export default function Header() {
   const { user, loading } = useAuth();
@@ -14,16 +15,20 @@ export default function Header() {
   if (loading) return null;
 
   return (
-    <div className="flex gap-4 bg-slate-300 p-4">
+    <div className="flex justify-end gap-4 bg-gray-400 p-4">
       {user ? (
         <>
           <span>{user.email}님 환영합니다!</span>
-          <button onClick={handleLogout}>로그아웃</button>
+          <Button onClick={handleLogout}>로그아웃</Button>
         </>
       ) : (
         <>
-          <Link to="/login">로그인</Link>
-          <Link to="/signUp">회원가입</Link>
+          <Button asChild>
+            <Link to="/login">로그인</Link>
+          </Button>
+          <Button asChild>
+            <Link to="/signUp">회원가입</Link>
+          </Button>
         </>
       )}
     </div>
