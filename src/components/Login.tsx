@@ -1,6 +1,12 @@
 import { auth } from "@/firebase";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import {
+  browserSessionPersistence,
+  GoogleAuthProvider,
+  setPersistence,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+} from "firebase/auth";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import z from "zod";
@@ -8,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel } from "./ui/form";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
+import { FaGoogle } from "react-icons/fa";
 
 const LoginSchema = z.object({
   email: z.email({ message: "올바른 이메일 주소를 입력하세요." }),
@@ -37,6 +44,22 @@ export default function Login() {
       console.error(error);
       alert("아이디 혹은 비밀번호가 틀렸습니다.");
     }
+  };
+
+  const handleGoogleLogin = () => {
+    const provider = new GoogleAuthProvider();
+    console.log(provider);
+
+    setPersistence(auth, browserSessionPersistence).then(() => {
+      signInWithPopup(auth, provider)
+        .then((data) => {
+          console.log(data);
+          navigate("/");
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    });
   };
 
   return (
@@ -83,6 +106,13 @@ export default function Login() {
                 로그인
               </Button>
             </form>
+            <Button
+              className="w-full mt-5 relative justify-center"
+              onClick={handleGoogleLogin}
+            >
+              <FaGoogle className="absolute left-4" />
+              <span>구글 로그인</span>
+            </Button>
           </Form>
         </CardContent>
       </Card>

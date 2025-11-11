@@ -18,7 +18,7 @@ export default function Header() {
     <div className="flex justify-end gap-4 bg-gray-400 p-4">
       {user ? (
         <>
-          <span>{user.email}님 환영합니다!</span>
+          <span>{user.displayName || user.email}님 환영합니다!</span>
           <Button onClick={handleLogout}>로그아웃</Button>
         </>
       ) : (
