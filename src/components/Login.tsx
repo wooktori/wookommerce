@@ -31,12 +31,7 @@ export default function Login() {
   const handleLogin = async (data: LoginSchemaType) => {
     const { email, password } = data;
     try {
-      const userCredential = await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-      console.log(userCredential);
+      await signInWithEmailAndPassword(auth, email, password);
       navigate("/");
     } catch (error) {
       console.error(error);
