@@ -1,5 +1,5 @@
 import { auth } from "@/firebase";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signOut } from "firebase/auth";
 import { useForm } from "react-hook-form";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -50,6 +50,8 @@ export default function SignUp() {
     const { email, password } = data;
     try {
       await createUserWithEmailAndPassword(auth, email, password);
+      // firebase는 회원가입 후 바로 로그인 상태이기 때문에 로그아웃을 따로 처리해줘야함.
+      await signOut(auth);
       alert("회원가입이 완료되었습니다!");
       navigate("/login");
       console.log("✅ 회원가입 성공:", data);
